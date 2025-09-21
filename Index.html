@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="DATOS/css/style.css">
+    <link rel="icon" href="DATOS/img/flowers.png" type="image/x-icon">
+    <title>FLORES</title>
+    <style>
+        /* --- LOGIN (pantalla completa romántico) --- */
+        #login {
+            display: none; /* 👈 Oculto al inicio */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(255,215,0,0.85), rgba(0,0,0,0.7));
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 9999;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+            text-align: center;
+            width: 280px;
+        }
+
+        .login-box h2 {
+            margin-bottom: 20px;
+            color: #d63384;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 10px;
+            background: #d63384;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .login-box button:hover {
+            background: #a61e64;
+        }
+    </style>
+</head>
+<body>
+    <div class="greetings">
+        <span>H</span>
+        <span>O</span>
+        <span>L</span>
+        <span>A</span>
+    </div>
+    <div class="greetings">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="description">
+        <span>TENGO UNA SORPRESA PARA TÍ !!!</span>
+    </div>
+    <div class="button">
+        <button onclick="mostrarLogin()">
+            HAZ CLICK AQUÍ
+        </button>
+    </div>
+
+    <!-- LOGIN oculto -->
+    <div id="login">
+        <div class="login-box">
+            <h2>Iniciar Sesión</h2>
+            <form onsubmit="login(event)">
+                <input type="text" id="user" placeholder="Usuario" required>
+                <input type="password" id="pass" placeholder="Contraseña" required>
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function mostrarLogin() {
+            document.getElementById("login").style.display = "flex";
+        }
+
+        function login(event) {
+            event.preventDefault();
+            let user = document.getElementById("user").value;
+            let pass = document.getElementById("pass").value;
+
+            if (user === "angely" && pass === "elvis") {
+                alert("💖 Bienvenida mi amor 💖");
+                window.location.href = "DATOS/FLORES.html"; 
+            } else {
+                alert("Usuario o contraseña incorrectos 💔");
+            }
+        }
+    </script>
+</body>
+</html>
